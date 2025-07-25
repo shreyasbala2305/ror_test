@@ -1,0 +1,29 @@
+<%= form_with(model: book, class: "mb-3") do |f| %>
+  <div class="mb-3">
+    <%= f.label :book_title, class: "form-label" %>
+    <%= f.text_field :book_title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+  <label for="authorDropdown" class="form-label">Select Authors</label>
+  <div class="dropdown">
+    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="authorDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      Choose Authors
+    </button>
+    <ul class="dropdown-menu " aria-labelledby="authorDropdown" style="max-height: 150px; overflow-y: auto;">
+      <% Author.all.each do |author| %>
+        <li class="dropdown-item">
+          <label class="form-check-label d-flex align-items-center gap-2">
+            <%= check_box_tag "book[author_ids][]", author.id, @book.author_ids.include?(author.id), id: "author_#{author.id}", class: "form-check-input" %>
+            <%= author.first_name %> <%= author.last_name %>
+          </label>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  </div>
+
+  <%= f.submit class: "btn btn-success" %>
+<% end %>
+
+<%= link_to 'Back to Books', books_path, class: 'btn btn-secondary mt-2' %>
